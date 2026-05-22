@@ -1,0 +1,183 @@
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Моя Landing Page</title>
+<style>
+    /* Сброс отступов браузера */
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden; /* Скрываем стандартную полосу прокрутки */
+        font-family: Arial, sans-serif;
+    }
+
+    /* Стиль для всех слоев AP (страниц) */
+    .ap-layer {
+        width: 100%;       /* Ширина 100% */
+        height: 100vh;     /* Высота на весь экран */
+        position: absolute; /* Наложение слоев друг на друга */
+        top: 0;
+        left: 0;
+        transition: transform 0.8s ease-in-out; /* Плавная анимация смены страниц */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        box-sizing: border-box;
+        padding: 20px;
+    }
+
+    /* Идентификаторы страниц (ID) и их цвета */
+    #page1 { background-color: #ffcccc; z-index: 10; } /* Светло-красный */
+    #page2 { background-color: #ccffcc; z-index: 9; }  /* Светло-зеленый */
+    #page3 { background-color: #ccccff; z-index: 8; }  /* Светло-синий */
+    #page4 { background-color: #ffffcc; z-index: 7; }  /* Светло-желтый */
+    #page5 { background-color: #e6ccff; z-index: 6; }  /* Светло-фиолетовый */
+
+    /* Стили для контента внутри слоев */
+    h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
+    p { font-size: 1.2em; max-width: 800px; text-align: center; line-height: 1.5; }
+    
+    /* Стиль для дополнительных слоёв внутри (кнопки, картинки) */
+    .inner-box {
+        background: rgba(255,255,255,0.6);
+        padding: 15px 30px;
+        border-radius: 10px;
+        border: 1px solid #777;
+        margin-top: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 10px;
+        border: 2px solid white;
+    }
+
+    /* Подсказка для пользователя */
+    .hint {
+        position: fixed;
+        bottom: 20px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: #666;
+        z-index: 100;
+        pointer-events: none;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+    <!-- СЛОЙ 1 (Страница 1) -->
+    <div id="page1" class="ap-layer">
+        <h1>Добро пожаловать</h1>
+        <p>Это первая страница моего одностраничного сайта. Листайте вниз!</p>
+        <!-- Графика (можно заменить ссылку на реальную картинку) -->
+        <div class="inner-box">🌟</div>
+        <div style="margin-top:20px;">
+            <img src="https://via.placeholder.com/300x150?text=Здесь+ваша+графика" alt="Изображение">
+        </div>
+    </div>
+    <!-- СЛОЙ 2 (Страница 2) -->
+    <div id="page2" class="ap-layer">
+        <h1>О нас</h1>
+        <p>Мы создаём красивые сайты. Здесь вы можете разместить информацию о компании.</p>
+        <!-- Дополнительный слой с текстом -->
+        <div class="inner-box">
+            <h3>Наши преимущества</h3>
+            <ul style="text-align:left;">
+                <li>Высокая скорость</li>
+                <li>Адаптивный дизайн</li>
+                <li>Красивый код</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- СЛОЙ 3 (Страница 3) -->
+    <div id="page3" class="ap-layer">
+        <h1>Услуги</h1>
+        <p>Что мы предлагаем:</p>
+        <!-- Дополнительные слои для элементов -->
+        <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+            <div class="inner-box">Веб-дизайн</div>
+            <div class="inner-box">Разработка</div>
+            <div class="inner-box">SEO</div>
+        </div>
+    </div>
+
+    <!-- СЛОЙ 4 (Страница 4) -->
+    <div id="page4" class="ap-layer">
+        <h1>Портфолио</h1>
+        <p>Примеры наших работ:</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center;">
+            <img src="https://via.placeholder.com/150x150" alt="Проект 1">
+            <img src="https://via.placeholder.com/150x150" alt="Проект 2">
+            <img src="https://via.placeholder.com/150x150" alt="Проект 3">
+        </div>
+    </div>
+
+    <!-- СЛОЙ 5 (Страница 5) -->
+    <div id="page5" class="ap-layer">
+        <h1>Контакты</h1>
+        <p>Свяжитесь с нами:</p>
+        <div class="inner-box">📧 email@example.com</div>
+        <div class="inner-box">📞 +7 (999) 123-45-67</div>
+        <div style="margin-top:30px;">
+            <a href="#page1" style="text-decoration:none; background:#333; color:white; padding:10px 20px; border-radius:5px;">Вернуться в начало</a>
+        </div>
+    </div>
+
+    <div class="hint">🖱 Используйте колесико мыши или свайп, чтобы листать</div>
+
+    <!-- JavaScript для эффекта листания -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 5;
+        const isScroll = false; // Флаг для предотвращения двойной прокрутки
+
+        // Функция смены страницы
+        function goToPage(pageNum) {
+            if (pageNum < 1) pageNum = 1;
+            if (pageNum > totalPages) pageNum = totalPages;
+            currentPage = pageNum;
+
+            // Сдвигаем все слои вверх
+            const layers = document.querySelectorAll('.ap-layer');
+            layers.forEach(layer => {
+                // Сдвиг рассчитывается относительно текущей страницы
+                // 0% - первая страница видна, -100% - вторая видна и т.д.
+                const offset = (currentPage - 1) * -100; 
+                layer.style.transform = `translateY(${offset}%)`;
+            });
+        }
+
+        // Слушаем колесико мыши
+        document.addEventListener('wheel', function(e) {
+            if (e.deltaY > 0) {
+                // Прокрутка вниз (следующая страница)
+                goToPage(currentPage + 1);
+            } else if (e.deltaY < 0) {
+                // Прокрутка вверх (предыдущая страница)
+                goToPage(currentPage - 1);
+            }
+        });
+
+        // Слушаем клавиши стрелок (для удобства)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown') goToPage(currentPage + 1);
+            if (e.key === 'ArrowUp') goToPage(currentPage - 1);
+        });
+
+        // Инициализация (показываем первую страницу)
+        goToPage(1);
+    </script>
+</body>
+</html>
+```
